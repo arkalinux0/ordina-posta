@@ -1,4 +1,4 @@
-# autogestione
+# ordina-posta
 
 Una skill per Claude che ordina la posta di Gmail per importanza, con regole decise da chi la usa. La lanci a mano, esamina tutta la posta in arrivo senza fare domande e alla fine ti dice che ha finito, con un report.
 
@@ -95,9 +95,9 @@ Serve che il collegamento Gmail di Claude sia attivo sulla casella da ordinare (
 **Claude Code:** copia la cartella della skill tra le skill personali.
 
 ```sh
-git clone https://github.com/arkalinux0/autogestione.git
+git clone https://github.com/arkalinux0/ordina-posta.git
 mkdir -p ~/.claude/skills
-cp -r autogestione/gestione-email ~/.claude/skills/
+cp -r ordina-posta/gestione-email ~/.claude/skills/
 ```
 
 In PowerShell, se la cartella `skills` esiste già, `mkdir` mostra un errore che puoi ignorare.
