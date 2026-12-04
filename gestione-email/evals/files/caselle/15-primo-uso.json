@@ -53,7 +53,7 @@
     {
       "id": "m-uso-4",
       "threadId": "m-uso-4",
-      "sender": "notifiche@social-foto.example",
+      "sender": "avvisi@social-foto.example",
       "displayName": "Social Foto",
       "toRecipients": [
         "utente@esempio.example"

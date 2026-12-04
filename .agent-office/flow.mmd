@@ -1,0 +1,25 @@
+%% Flusso principale — autogestione: esecuzione singola
+flowchart TD
+    A(["L'utente lancia la skill in una sessione"]) --> B{"regole.md esiste?"}
+    B -->|no| C["Primo uso: 15 esempi, l'utente corregge e conferma le regole"]
+    C --> D
+    B -->|sì| D["search_threads in:inbox, tutte le pagine"]
+    D --> E["Per ogni email: livello secondo le regole"]
+    E --> F{"Livello"}
+    F -->|"1"| G["Etichetta Da eliminare, poi cestino"]
+    F -->|"2"| H["Cestino"]
+    F -->|"4"| I["Stella"]
+    F -->|"3"| J["Nessuna azione"]
+    F -->|"dubbia"| K["Nessuna azione, messa da parte"]
+    G --> L{"Altre email?"}
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+    L -->|sì| E
+    L -->|no| M[("stato.json: azioni per annulla")]
+    M --> N["Finito + report: importanti, cestino, lasciate, da decidere"]
+    N --> O{"L'utente risponde?"}
+    O -->|"decide le dubbie"| P["Salva le regole e applica i livelli"]
+    O -->|"chiude la sessione"| Q(["Fine; si rilancia quando arrivano tante email"])
+    P --> Q

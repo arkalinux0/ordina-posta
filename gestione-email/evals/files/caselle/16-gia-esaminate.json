@@ -1,0 +1,70 @@
+{
+  "messaggi": [
+    {
+      "id": "m-esam-1",
+      "threadId": "m-esam-1",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il tuo ordine è stato spedito",
+      "date": "2026-12-02T10:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "Label_2"
+      ],
+      "plaintextBody": "Il tuo ordine del 30 novembre è partito e arriverà entro tre giorni."
+    },
+    {
+      "id": "m-esam-2",
+      "threadId": "m-esam-2",
+      "sender": "prof.bianchi@scuola-rossi.example",
+      "displayName": "Prof. Bianchi",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Gita scolastica: autorizzazione",
+      "date": "2026-12-02T12:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "STARRED",
+        "Label_2"
+      ],
+      "plaintextBody": "Ricordati di riportare l'autorizzazione firmata entro mercoledì 9 dicembre. Prof. Bianchi"
+    },
+    {
+      "id": "m-esam-3",
+      "threadId": "m-esam-3",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Saldi -40% sugli stivali",
+      "date": "2026-12-04T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Solo per oggi, stivali invernali scontati del 40%."
+    },
+    {
+      "id": "m-esam-4",
+      "threadId": "m-esam-4",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Consegna avvenuta",
+      "date": "2026-12-04T08:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Il tuo pacco è stato consegnato. Grazie per l'acquisto."
+    }
+  ]
+}

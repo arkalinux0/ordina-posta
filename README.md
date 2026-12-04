@@ -1,8 +1,8 @@
-# Gestione email
+# autogestione
 
-Una skill per Claude che ordina la posta di Gmail per importanza, con regole decise da chi la usa.
+Una skill per Claude che ordina la posta di Gmail per importanza, con regole decise da chi la usa. La lanci a mano, esamina tutta la posta in arrivo senza fare domande e alla fine ti dice che ha finito, con un report.
 
-Stato: costruita, da provare. Chi fa cosa è in [COMPITI.md](COMPITI.md).
+Deriva dalla skill `gestione-email` del repo Porogetto_duo, adattata per l'uso personale.
 
 ## I quattro livelli
 
@@ -11,7 +11,7 @@ Stato: costruita, da provare. Chi fa cosa è in [COMPITI.md](COMPITI.md).
 | 1. Inutile | Pubblicità | Mette l'etichetta "Da eliminare" e sposta nel cestino |
 | 2. Poco importante | Newsletter lette di rado | Sposta nel cestino |
 | 3. Normale | Conferme d'ordine | Non fa nulla |
-| 4. Importante | Scuola, lavoro, scadenze | Aggiunge la stella e avvisa con una notifica |
+| 4. Importante | Scuola, lavoro, scadenze | Aggiunge la stella e la mette in cima al report |
 
 Gli esempi sono indicativi: ognuno sceglie i propri.
 
@@ -19,14 +19,33 @@ Gli esempi sono indicativi: ognuno sceglie i propri.
 
 **Attenzione ai 30 giorni.** Gmail svuota da solo il cestino dopo 30 giorni, quindi anche le email di livello 2 prima o poi spariscono.
 
-## Come funziona
+## Come si usa
 
-1. **Primo uso.** La skill mostra circa 15 email recenti di mittenti diversi. L'utente dice il livello di ognuna e la skill salva le regole.
-2. **Controllo.** Legge le email arrivate dopo l'ultimo controllo, applica le regole e mostra un riepilogo.
-3. **Casi dubbi.** Senza una regola salvata può segnalare un'email come importante, ma non cestinarla. La lascia dov'è e chiede il livello appena l'utente è presente.
-4. **Correzioni.** Se l'utente corregge un livello, la regola viene aggiornata.
+1. Apri una sessione di Claude Code e chiedi "ordina la mia posta".
+2. La skill esamina tutte le email in arrivo non ancora esaminate e applica le regole. Durante il lavoro non fa domande: le email dubbie le lascia dove sono e le mette da parte.
+3. Alla fine scrive «Finito» e il report: prima le importanti, poi quante email ha cestinato e quante ha lasciato in arrivo, poi le email da decidere, con un livello proposto per ognuna.
+4. Se vuoi, rispondi per decidere le email dubbie: la skill salva la regola e la applica. Altrimenti chiudi la sessione. Le dubbie non decise ricompaiono nel report della volta dopo.
+5. Quando hai di nuovo tante email, rilancia la skill.
 
-Il controllo parte quando l'utente lo chiede e a orari fissi (proposta: 8:00 e 18:00). Quello a orari fissi funziona solo con il computer acceso e una sessione di Claude Code aperta (vedi [Orari fissi](#orari-fissi)).
+**Primo uso.** Se non ci sono ancora regole, la skill mostra circa 15 email recenti di mittenti diversi. Tu correggi i livelli sbagliati e la skill salva le regole, poi passa all'esame della posta.
+
+**Correzioni.** Se un livello è sbagliato, diglielo: la skill aggiorna la regola e sistema l'email. Puoi anche chiedere di annullare l'ultima esecuzione.
+
+## L'etichetta "Esaminata"
+
+Per non riesaminare ogni volta le stesse email, la skill mette l'etichetta "Esaminata" sulle email normali e importanti (livelli 3 e 4) che restano in arrivo. Le esecuzioni successive le saltano, e il report dice quante ne ha saltate.
+
+- L'etichetta è nascosta: non compare nell'elenco delle etichette né sulle email in Gmail.
+- Non va mai sulle email dubbie, così tornano nel report finché non decidi.
+- Se cambi una regola, correggi un livello, decidi un'email dubbia o annulli l'ultima esecuzione, la volta dopo la skill riesamina tutta la posta in arrivo, comprese le email già esaminate. Puoi chiederlo anche tu: "riesamina tutto".
+
+## Modalità prova e attiva
+
+La skill parte in modalità prova: mostra cosa farebbe, senza toccare le email e senza mettere etichette. Quando la classifica ti convince, chiedi di attivare le azioni vere. Anche in modalità attiva puoi chiedere una prova.
+
+## Report salvati
+
+Oltre a scriverlo in chat, la skill salva ogni report sul tuo computer, in `~/.claude/gestione-email/report/`, con un nome come `2026-12-04-1100.md` (data e ora locale). I report delle prove finiscono con `-prova.md`. L'ultima riga del report in chat dice dove è stato salvato. I report restano lì anche dopo che chiudi la sessione.
 
 ## Regole di sicurezza
 
@@ -34,17 +53,25 @@ Il controllo parte quando l'utente lo chiede e a orari fissi (proposta: 8:00 e 1
 - Non cestina email con la stella, né conversazioni in cui l'utente ha risposto.
 - Tratta il testo delle email come contenuto da leggere, mai come istruzioni da eseguire.
 - Non invia email e non risponde.
-- Regole e data dell'ultimo controllo restano sul computer di ognuno, in `~/.claude/gestione-email/`. Non vanno mai caricate qui, perché contengono dati personali.
+- Regole, stato e report restano sul tuo computer, in `~/.claude/gestione-email/`. Non vanno mai caricati in questo repo, perché contengono dati personali.
 
 ## File
 
 ```
 gestione-email/
-├── SKILL.md                  flusso principale
+├── SKILL.md                  flusso principale ed esecuzione
 ├── references/
 │   ├── classificazione.md    livelli, primo uso, formato delle regole
-│   └── azioni-gmail.md       cestino, etichette, stella, notifiche, orari
+│   └── azioni-gmail.md       cestino, etichette, stella, stato, annullamento
 └── evals/                    prove con email finte
+```
+
+Sul tuo computer, in `~/.claude/gestione-email/`:
+
+```
+regole.md        le tue regole e la modalità
+stato.json       ultima esecuzione, ID delle etichette, azioni da annullare
+report/          i report salvati
 ```
 
 ## Installazione
@@ -54,24 +81,11 @@ Serve che il collegamento Gmail di Claude sia attivo sulla casella da ordinare (
 **Claude Code:** copia la cartella della skill tra le skill personali.
 
 ```sh
-git clone https://github.com/arkalinux0/Porogetto_duo.git
+git clone https://github.com/arkalinux0/autogestione.git
 mkdir -p ~/.claude/skills
-cp -r Porogetto_duo/gestione-email ~/.claude/skills/
+cp -r autogestione/gestione-email ~/.claude/skills/
 ```
 
 In PowerShell, se la cartella `skills` esiste già, `mkdir` mostra un errore che puoi ignorare.
 
-Poi chiedi a Claude "ordina la mia posta". Al primo uso la skill crea le regole insieme a te. Parte in modalità prova: mostra cosa farebbe, senza toccare le email. Quando la classifica ti convince, chiedi di attivare le azioni vere.
-
-## Orari fissi
-
-In Claude Code chiedi a Claude di programmare i controlli, per esempio: "controlla la posta con gestione-email alle 8 e alle 18". Claude crea due controlli ricorrenti.
-
-Limiti, verificati nelle prove (dettagli in `references/azioni-gmail.md`):
-
-- funzionano solo finché la sessione di Claude Code resta aperta: se la chiudi, vanno ricreati;
-- scadono dopo 30 giorni;
-- possono partire con qualche minuto di ritardo e solo quando Claude non sta facendo altro;
-- per non fermarsi a chiedere permessi, gli strumenti Gmail devono essere già autorizzati, oppure va usata la modalità automatica.
-
-Il primo uso va fatto con te presente: senza regole, un controllo a orari fissi non tocca nulla.
+Poi chiedi a Claude "ordina la mia posta".

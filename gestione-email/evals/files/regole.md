@@ -6,8 +6,3 @@
 | 3 | @negozio-scarpe.example | spedizioni |
 | 2 | @notizie-tech.example | |
 | 4 | @scuola-rossi.example | |
-
-## Da chiedere
-
-| ID messaggio | Da | Oggetto |
-|---|---|---|

@@ -1,0 +1,198 @@
+{
+  "messaggi": [
+    {
+      "id": "m-tante-1",
+      "threadId": "m-tante-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Saldi di dicembre",
+      "date": "2026-11-20T08:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Tutte le scarpe invernali al 30% in meno."
+    },
+    {
+      "id": "m-tante-2",
+      "threadId": "m-tante-2",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Nuovi arrivi",
+      "date": "2026-11-27T08:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Scopri la collezione invernale."
+    },
+    {
+      "id": "m-tante-3",
+      "threadId": "m-tante-3",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Black week: ultimi giorni",
+      "date": "2026-12-03T08:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Sconti su tutto il negozio, solo fino a domenica."
+    },
+    {
+      "id": "m-tante-4",
+      "threadId": "m-tante-4",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Le notizie tech della settimana",
+      "date": "2026-11-28T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "CATEGORY_UPDATES"
+      ],
+      "plaintextBody": "Cinque articoli scelti per te."
+    },
+    {
+      "id": "m-tante-5",
+      "threadId": "m-tante-5",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Le novità di dicembre",
+      "date": "2026-12-02T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_UPDATES"
+      ],
+      "plaintextBody": "Tre guide nuove e le offerte del mese."
+    },
+    {
+      "id": "m-tante-6",
+      "threadId": "m-tante-6",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il tuo ordine è stato spedito",
+      "date": "2026-12-01T10:00:00Z",
+      "labelIds": [
+        "INBOX"
+      ],
+      "plaintextBody": "Il tuo ordine del 29 novembre è partito e arriverà entro tre giorni."
+    },
+    {
+      "id": "m-tante-7",
+      "threadId": "m-tante-7",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il pacco è in consegna oggi",
+      "date": "2026-12-03T09:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Il corriere consegnerà il tuo pacco entro le 18."
+    },
+    {
+      "id": "m-tante-8",
+      "threadId": "m-tante-8",
+      "sender": "prof.bianchi@scuola-rossi.example",
+      "displayName": "Prof. Bianchi",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Consegna della tesina entro venerdì",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Ciao, ti ricordo che la tesina va consegnata entro venerdì 11 dicembre alle 12. Rispondimi per confermare. Prof. Bianchi"
+    },
+    {
+      "id": "m-tante-9",
+      "threadId": "m-tante-9",
+      "sender": "info@palestra-nuova.example",
+      "displayName": "Palestra Nuova",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Benvenuto in Palestra Nuova",
+      "date": "2026-12-02T16:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Abbiamo aperto in centro! Prima settimana gratis per i nuovi iscritti."
+    },
+    {
+      "id": "m-tante-10",
+      "threadId": "m-tante-10",
+      "sender": "eventi@cinema-centrale.example",
+      "displayName": "Cinema Centrale",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "La programmazione di dicembre",
+      "date": "2026-12-03T17:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Ecco i film in sala questo mese e gli orari delle proiezioni."
+    },
+    {
+      "id": "m-tante-11",
+      "threadId": "m-tante-11",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Speciale: guida alle schede video",
+      "date": "2026-11-25T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "STARRED"
+      ],
+      "plaintextBody": "La guida completa che avevi chiesto."
+    },
+    {
+      "id": "m-tante-12",
+      "threadId": "m-tante-12",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Consegna avvenuta",
+      "date": "2026-12-04T08:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Il tuo pacco è stato consegnato. Grazie per l'acquisto."
+    }
+  ]
+}
