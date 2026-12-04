@@ -26,8 +26,8 @@ File: `gestione-email/references/azioni-gmail.md`
 
 ### ArisB26
 
-- [ ] Scrivere `gestione-email/SKILL.md`, che unisce le due parti
-- [ ] Aggiungere una modalità prova, che mostra cosa farebbe senza toccare le email
+- [x] Scrivere `gestione-email/SKILL.md`, che unisce le due parti
+- [x] Aggiungere una modalità prova, che mostra cosa farebbe senza toccare le email
 
 ### arkalinux0
 
@@ -36,6 +36,6 @@ File: `gestione-email/references/azioni-gmail.md`
 
 ## Fase 3: insieme
 
-- [ ] Eseguire le prove con le email finte e correggere gli errori
+- [x] Eseguire le prove con le email finte e correggere gli errori
 - [ ] Usare la modalità prova ognuno sulla propria posta per qualche giorno
 - [ ] Attivare le azioni vere solo quando la classifica è affidabile

@@ -2,7 +2,7 @@
 
 Una skill per Claude che ordina la posta di Gmail per importanza, con regole decise da chi la usa.
 
-Stato: progettata, da costruire. Chi fa cosa è in [COMPITI.md](COMPITI.md).
+Stato: costruita, da provare. Chi fa cosa è in [COMPITI.md](COMPITI.md).
 
 ## I quattro livelli
 
@@ -36,7 +36,7 @@ Il controllo parte quando l'utente lo chiede e a orari fissi (proposta: 8:00 e 1
 - Non invia email e non risponde.
 - Regole e data dell'ultimo controllo restano sul computer di ognuno, in `~/.claude/gestione-email/`. Non vanno mai caricate qui, perché contengono dati personali.
 
-## File da creare
+## File
 
 ```
 gestione-email/
@@ -58,7 +58,7 @@ git clone https://github.com/arkalinux0/Porogetto_duo.git
 cp -r Porogetto_duo/gestione-email ~/.claude/skills/
 ```
 
-Poi chiedi a Claude "ordina la mia posta". Al primo uso la skill crea le regole insieme a te.
+Poi chiedi a Claude "ordina la mia posta". Al primo uso la skill crea le regole insieme a te. Parte in modalità prova: mostra cosa farebbe, senza toccare le email. Quando la classifica ti convince, chiedi di attivare le azioni vere.
 
 ## Orari fissi
 

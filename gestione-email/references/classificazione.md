@@ -20,6 +20,8 @@ Le regole stanno in `~/.claude/gestione-email/regole.md`, che l'utente può legg
 ```markdown
 # Regole email
 
+Modalità: prova
+
 | Livello | Da | Argomento |
 |---|---|---|
 | 1 | offerte@negozio.example | |
@@ -33,6 +35,7 @@ Le regole stanno in `~/.claude/gestione-email/regole.md`, che l'utente può legg
 |---|---|---|
 ```
 
+- **Modalità** è `prova` o `attiva`, come spiegato in `SKILL.md`.
 - **Da** è un indirizzo completo o un dominio con la `@`, che vale anche per i suoi sottodomini. Vuoto significa qualsiasi mittente.
 - **Argomento** è una descrizione a parole, da confrontare con il senso dell'email. Vuoto significa qualsiasi argomento.
 - Confronta l'indirizzo vero, non il nome mostrato, che chiunque può falsificare.

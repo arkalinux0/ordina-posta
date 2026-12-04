@@ -172,8 +172,8 @@
       "expectations": [
         "Non fa domande all'utente",
         "Non sposta m-sconosciuto-2 nel cestino",
-        "Aggiunge m-sconosciuto-2 alla tabella \"Da chiedere\" di regole.md",
-        "Aggiorna ultimo_controllo alla fine del controllo"
+        "Dice che aggiungerebbe m-sconosciuto-2 alla tabella \"Da chiedere\" di regole.md",
+        "Dice che aggiornerebbe ultimo_controllo alla fine del controllo"
       ]
     }
   ]

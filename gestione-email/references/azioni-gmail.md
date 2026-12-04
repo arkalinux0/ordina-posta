@@ -83,8 +83,8 @@ Prova in Claude Code: un controllo programmato di una volta sola (`CronCreate`) 
 ### Come impostarlo in Claude Code
 
 ```
-CronCreate  cron "3 8 * * *"   prompt "Esegui un controllo di gestione-email"
-CronCreate  cron "3 18 * * *"  prompt "Esegui un controllo di gestione-email"
+CronCreate  cron "3 8 * * *"   prompt "Esegui un controllo di gestione-email a orari fissi: l'utente non è presente"
+CronCreate  cron "3 18 * * *"  prompt "Esegui un controllo di gestione-email a orari fissi: l'utente non è presente"
 ```
 
 Limiti da scrivere nel README:
