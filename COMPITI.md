@@ -8,10 +8,10 @@ Il progetto è descritto nel [README](README.md). Ognuno lavora sui propri file,
 
 File: `gestione-email/references/classificazione.md`
 
-- [ ] Descrivere i quattro livelli, con esempi e casi limite
-- [ ] Definire il formato del file delle regole (per mittente, dominio o argomento)
-- [ ] Scrivere il primo uso: quali email mostrare e come chiedere il livello
-- [ ] Scrivere come gestire i casi dubbi e le correzioni
+- [x] Descrivere i quattro livelli, con esempi e casi limite
+- [x] Definire il formato del file delle regole (per mittente, dominio o argomento)
+- [x] Scrivere il primo uso: quali email mostrare e come chiedere il livello
+- [x] Scrivere come gestire i casi dubbi e le correzioni
 
 ### arkalinux0: agire su Gmail
 
