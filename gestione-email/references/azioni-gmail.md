@@ -85,7 +85,7 @@ File `~/.claude/gestione-email/stato.json`, accanto a `regole.md` (vedi `classif
 - `stella` si registra solo se l'email non aveva già `STARRED`: così l'annullamento non toglie una stella messa dall'utente.
 - `non_letta`: solo per `cestino`; vero se l'email aveva `UNREAD` prima del cestino. Serve perché, nella prova, dopo il ripristino l'email risultava letta e `UNREAD` è stato rimesso a mano.
 - **Ricerca delle email nuove.** Il controllo cerca `in:inbox after:G`, dove G è **il giorno prima** della data di `ultimo_controllo` (formato `AAAA/MM/GG`). Il giorno in più copre la differenza tra mezzanotte UTC e mezzanotte locale. Poi scarta i messaggi con data uguale o precedente a `ultimo_controllo`. Non usare `after:` con i secondi Unix: il collegamento non lo supporta (vedi "Verifiche fatte").
-- `ultimo_controllo` si aggiorna solo alla fine di un controllo riuscito. Se il controllo si interrompe, il successivo riprende dallo stesso punto e non perde email.
+- `ultimo_controllo` si aggiorna solo alla fine di un controllo riuscito, con l'ora di inizio. Se il controllo si interrompe, il successivo riprende dallo stesso punto e non perde email.
 - `ultimo_controllo_azioni` serve per "annulla" (vedi sotto).
 
 ## Annullare

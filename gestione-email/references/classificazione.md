@@ -73,7 +73,7 @@ Se `regole.md` non esiste, crea le regole insieme all'utente. In un controllo a 
 1. Prendi circa 15 email recenti di mittenti diversi, partendo da quelli che scrivono più spesso: coprono più posta con meno domande.
 2. Mostrale in un elenco numerato con mittente, oggetto e livello proposto. L'utente corregge solo gli errori, per esempio "3 e 7 sono importanti".
 3. Mostra le regole ricavate e chiedi conferma prima di salvarle. Indica quali valgono per un intero dominio.
-4. Non spostare le email usate come esempio, a meno che l'utente lo chieda.
+4. Non eseguire azioni sulle email usate come esempio: niente cestino, etichette, stelle o notifiche, a meno che l'utente lo chieda.
 
 ## Correzioni
 
