@@ -26,7 +26,7 @@ Gli esempi sono indicativi: ognuno sceglie i propri.
 3. **Casi dubbi.** Senza una regola salvata può segnalare un'email come importante, ma non cestinarla. La lascia dov'è e chiede il livello appena l'utente è presente.
 4. **Correzioni.** Se l'utente corregge un livello, la regola viene aggiornata.
 
-Il controllo parte quando l'utente lo chiede e a orari fissi (proposta: 8:00 e 18:00). Quello a orari fissi funziona solo con il computer acceso e l'app Claude aperta.
+Il controllo parte quando l'utente lo chiede e a orari fissi (proposta: 8:00 e 18:00). Quello a orari fissi funziona solo con il computer acceso e una sessione di Claude Code aperta (vedi [Orari fissi](#orari-fissi)).
 
 ## Regole di sicurezza
 

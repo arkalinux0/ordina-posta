@@ -1,0 +1,9 @@
+{
+  "ultimo_controllo": "2026-12-04T11:00:00Z",
+  "id_etichetta_da_eliminare": "Label_1",
+  "ultimo_controllo_azioni": [
+    { "id": "m-pub-3", "livello": 1, "azione": "cestino", "non_letta": true },
+    { "id": "m-news-3", "livello": 2, "azione": "cestino", "non_letta": false },
+    { "id": "m-scuola-3", "livello": 4, "azione": "stella" }
+  ]
+}

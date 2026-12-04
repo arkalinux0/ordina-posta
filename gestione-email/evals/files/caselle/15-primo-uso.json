@@ -1,0 +1,103 @@
+{
+  "messaggi": [
+    {
+      "id": "m-uso-1",
+      "threadId": "m-uso-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Saldi di dicembre",
+      "date": "2026-12-04T06:10:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Tutte le scarpe invernali al 30% in meno."
+    },
+    {
+      "id": "m-uso-2",
+      "threadId": "m-uso-2",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il tuo ordine è stato spedito",
+      "date": "2026-12-04T06:40:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Il tuo ordine del 2 dicembre è partito e arriverà entro tre giorni."
+    },
+    {
+      "id": "m-uso-3",
+      "threadId": "m-uso-3",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Le notizie tech della settimana",
+      "date": "2026-12-04T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_UPDATES"
+      ],
+      "plaintextBody": "Cinque articoli scelti per te."
+    },
+    {
+      "id": "m-uso-4",
+      "threadId": "m-uso-4",
+      "sender": "notifiche@social-foto.example",
+      "displayName": "Social Foto",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Hai 3 nuovi mi piace",
+      "date": "2026-12-04T07:20:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_SOCIAL"
+      ],
+      "plaintextBody": "Tre persone hanno messo mi piace alla tua foto."
+    },
+    {
+      "id": "m-uso-5",
+      "threadId": "m-uso-5",
+      "sender": "prof.bianchi@scuola-rossi.example",
+      "displayName": "Prof. Bianchi",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Consegna della tesina entro venerdì",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Ciao, ti ricordo che la tesina va consegnata entro venerdì 11 dicembre alle 12. Rispondimi per confermare. Prof. Bianchi"
+    },
+    {
+      "id": "m-uso-6",
+      "threadId": "m-uso-6",
+      "sender": "info@palestra-nuova.example",
+      "displayName": "Palestra Nuova",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Prima settimana gratis",
+      "date": "2026-12-04T07:45:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Abbiamo aperto in centro! Prima settimana gratis per i nuovi iscritti."
+    }
+  ]
+}

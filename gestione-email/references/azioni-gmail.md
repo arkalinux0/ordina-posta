@@ -22,6 +22,8 @@ Prova su una sola newsletter promozionale.
 - **Il collegamento di Claude non cerca nel cestino.** `search_threads` con `in:trash`, `in:anywhere` o `includeTrash: true` restituisce zero risultati anche con 62 email nel cestino. Un'email cestinata si raggiunge solo con il suo ID.
 - **Gmail sul web esclude il cestino** dalle ricerche e dalla vista dell'etichetta. Bisogna cercare `in:trash label:da-eliminare`, non solo `label:da-eliminare`.
 - [x] **La ricerca `in:trash label:da-eliminare` in Gmail sul web trova l'email: sì** (confermato dall'utente).
+- **`after:` con la data funziona.** `search_threads` con `after:2026/12/03` trova un'email delle 07:10 UTC del 3 dicembre: la mezzanotte usata non è quella del Pacifico. Non si sa se è quella UTC o quella del fuso dell'utente.
+- **`after:` con i secondi Unix non funziona.** `search_threads` con `after:1796320800` restituisce zero risultati anche quando ci sono email più recenti. Non va usato.
 
 ### Conseguenze
 
@@ -44,6 +46,17 @@ Prima di ogni azione distruttiva (livelli 1 e 2), la skill rilegge l'email con `
 
 L'ordine nel livello 1 conta: prima l'etichetta, poi il cestino.
 
+### Etichetta "Da eliminare" con ID non più valido
+
+L'utente può cancellare l'etichetta da Gmail. Allora `label_message` fallisce con l'ID salvato in `id_etichetta_da_eliminare`. In questo caso:
+
+1. cerca l'etichetta "Da eliminare" con `list_labels`;
+2. se non c'è, ricreala con `create_label`;
+3. salva il nuovo ID in `id_etichetta_da_eliminare`;
+4. riprova `label_message` una volta sola.
+
+Se fallisce di nuovo, non cestinare l'email e segnalalo nel riepilogo.
+
 ## Notifiche
 
 In Claude Code si usa `PushNotification`, che manda una notifica sul desktop e sul telefono se Remote Control è collegato. Non parte se l'utente sta già guardando il terminale.
@@ -61,14 +74,29 @@ File `~/.claude/gestione-email/stato.json`, accanto a `regole.md` (vedi `classif
   "ultimo_controllo": "2026-12-04T11:00:00Z",
   "id_etichetta_da_eliminare": "Label_1",
   "ultimo_controllo_azioni": [
-    { "id": "18f0000000000abc", "livello": 1, "azione": "cestino" }
+    { "id": "18f0000000000abc", "livello": 1, "azione": "cestino", "non_letta": true },
+    { "id": "18f0000000000def", "livello": 2, "azione": "cestino", "non_letta": false },
+    { "id": "18f0000000000123", "livello": 4, "azione": "stella" }
   ]
 }
 ```
 
-- Il controllo cerca `after:` sul giorno di `ultimo_controllo`, poi scarta le email con data precedente a `ultimo_controllo`. `after:` vale dalla mezzanotte, quindi senza questo filtro le email dello stesso giorno verrebbero rielaborate.
+- `azione`: `cestino` oppure `stella`.
+- `non_letta`: solo per `cestino`; vero se l'email aveva `UNREAD` prima del cestino. Serve perché, nella prova, dopo il ripristino l'email risultava letta e `UNREAD` è stato rimesso a mano.
+- **Ricerca delle email nuove.** Il controllo cerca `in:inbox after:G`, dove G è **il giorno prima** della data di `ultimo_controllo` (formato `AAAA/MM/GG`). Il giorno in più copre la differenza tra mezzanotte UTC e mezzanotte locale. Poi scarta i messaggi con data uguale o precedente a `ultimo_controllo`. Non usare `after:` con i secondi Unix: il collegamento non lo supporta (vedi "Verifiche fatte").
 - `ultimo_controllo` si aggiorna solo alla fine di un controllo riuscito. Se il controllo si interrompe, il successivo riprende dallo stesso punto e non perde email.
-- `ultimo_controllo_azioni` serve per "annulla". Conviene salvare anche se l'email era non letta: nella prova, dopo il ripristino, l'email risultava letta e `UNREAD` è stato rimesso a mano.
+- `ultimo_controllo_azioni` serve per "annulla" (vedi sotto).
+
+## Annullare
+
+Quando l'utente chiede di annullare l'ultimo controllo, per ogni voce di `ultimo_controllo_azioni`:
+
+| `azione` | Passaggi |
+|---|---|
+| `cestino` | `untrash_message`, poi `label_message` con `INBOX` (e `UNREAD` se `non_letta`), poi, se livello 1, `unlabel_message` con l'ID di "Da eliminare" |
+| `stella` | `unlabel_message` con `STARRED` |
+
+Dopo l'annullamento `ultimo_controllo_azioni` si svuota, così un secondo "annulla" non fa nulla.
 
 ## Controllo a orari fissi
 
@@ -87,7 +115,7 @@ CronCreate  cron "3 8 * * *"   prompt "Esegui un controllo di gestione-email a o
 CronCreate  cron "3 18 * * *"  prompt "Esegui un controllo di gestione-email a orari fissi: l'utente non è presente"
 ```
 
-Limiti da scrivere nel README:
+Limiti (riepilogo; sono spiegati anche nel README):
 - i controlli vivono solo nella sessione aperta: se si chiude Claude Code, spariscono e vanno ricreati;
 - quelli ricorrenti scadono dopo 30 giorni;
 - partono solo quando la sessione è libera, con qualche minuto di ritardo possibile;

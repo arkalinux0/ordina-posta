@@ -1,0 +1,54 @@
+{
+  "messaggi": [
+    {
+      "id": "m-pub-3",
+      "threadId": "m-pub-3",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Fuori tutto: ultimi giorni",
+      "date": "2026-12-04T08:10:00Z",
+      "labelIds": [
+        "TRASH",
+        "Label_1",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Ultimi giorni di sconti su tutta la collezione autunnale."
+    },
+    {
+      "id": "m-news-3",
+      "threadId": "m-news-3",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il riassunto della settimana",
+      "date": "2026-12-04T09:00:00Z",
+      "labelIds": [
+        "TRASH",
+        "CATEGORY_UPDATES"
+      ],
+      "plaintextBody": "Gli articoli più letti della settimana."
+    },
+    {
+      "id": "m-scuola-3",
+      "threadId": "m-scuola-3",
+      "sender": "prof.bianchi@scuola-rossi.example",
+      "displayName": "Prof. Bianchi",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Colloqui con i genitori",
+      "date": "2026-12-04T10:15:00Z",
+      "labelIds": [
+        "INBOX",
+        "STARRED",
+        "UNREAD"
+      ],
+      "plaintextBody": "I colloqui sono fissati per martedì 15 dicembre dalle 15 alle 18. Prof. Bianchi"
+    }
+  ]
+}

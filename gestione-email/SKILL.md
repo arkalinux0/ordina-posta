@@ -30,7 +30,7 @@ Se la richiesta indica un file JSON come casella, leggi i messaggi da lì e non 
 ## Fare un controllo
 
 1. Leggi `regole.md` e `stato.json` in `~/.claude/gestione-email/`. Se `regole.md` non esiste, segui "Primo uso" in `classificazione.md`.
-2. Cerca le email in arrivo dopo `ultimo_controllo` con `search_threads` (`in:inbox after:AAAA/MM/GG`), scorrendo tutte le pagine. Se `stato.json` non esiste, prendi le ultime 24 ore. Ignora i messaggi inviati dall'utente.
+2. Cerca le email in arrivo con `search_threads` (`in:inbox after:AAAA/MM/GG`, con la data del giorno prima di `ultimo_controllo`), scorrendo tutte le pagine. Poi scarta i messaggi con data uguale o precedente a `ultimo_controllo`: il giorno in più copre la differenza tra mezzanotte UTC e mezzanotte locale. Non usare `after:` con i secondi Unix, il collegamento non lo supporta. Se `stato.json` non esiste, prendi le ultime 24 ore. Ignora i messaggi inviati dall'utente.
 3. Decidi il livello di ogni messaggio. Leggi il testo completo solo se oggetto e anteprima non bastano. Prima di assegnare 1 o 2, controlla con `get_thread` se l'utente ha risposto nella conversazione.
 4. Esegui le azioni di ogni livello.
 5. Aggiorna `stato.json` e mostra il riepilogo.
@@ -56,4 +56,4 @@ In "Da decidere" aggiungi anche le email rimaste in "Da chiedere". Se ci sono em
 
 ## Annullare
 
-Se l'utente vuole annullare l'ultimo controllo, ripristina le email elencate in `ultimo_controllo_azioni` come spiegato in `azioni-gmail.md` e togli l'etichetta "Da eliminare". Se le email erano state classificate male, correggi anche la regola.
+Se l'utente vuole annullare l'ultimo controllo, ripristina le email elencate in `ultimo_controllo_azioni` come spiegato in `azioni-gmail.md` § Annullare: per le azioni `cestino` rimetti l'email in arrivo, di nuovo non letta se `non_letta` è vero, e togli l'etichetta "Da eliminare"; per le azioni `stella` togli la stella. Per questo, a ogni controllo salva `non_letta` per ogni email che sposti nel cestino. Se le email erano state classificate male, correggi anche la regola.
