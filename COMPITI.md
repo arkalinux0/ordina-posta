@@ -17,10 +17,10 @@ File: `gestione-email/references/classificazione.md`
 
 File: `gestione-email/references/azioni-gmail.md`
 
-- [ ] Verificare che l'etichetta "Da eliminare" resti sulle email nel cestino e che la ricerca `in:trash label:da-eliminare` le trovi
-- [ ] Scrivere i passaggi per ogni livello: etichetta, cestino, stella, notifica
-- [ ] Definire come salvare la data dell'ultimo controllo, per non avvisare due volte
-- [ ] Verificare che un controllo a orari fissi riesca a cestinare e a inviare notifiche senza fermarsi a chiedere permessi
+- [x] Verificare che l'etichetta "Da eliminare" resti sulle email nel cestino e che la ricerca `in:trash label:da-eliminare` le trovi
+- [x] Scrivere i passaggi per ogni livello: etichetta, cestino, stella, notifica
+- [x] Definire come salvare la data dell'ultimo controllo, per non avvisare due volte
+- [ ] Verificare che un controllo a orari fissi riesca a cestinare e a inviare notifiche senza fermarsi a chiedere permessi (cestino verificato; notifica da riprovare con l'utente lontano dal computer)
 
 ## Fase 2: dopo la fase 1
 
