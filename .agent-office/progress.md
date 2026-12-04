@@ -1,6 +1,6 @@
 # Avanzamento
 
-**Fase:** 3 — Review, giro 1/3 (correzione minori)
+**Fase:** Completato
 
 <!-- 0 Intake · 1 Architettura (checkpoint) · 2 Build, ondata N/M · 3 Review, giro N/3 · 4 Integrazione · Completato -->
 
@@ -39,3 +39,11 @@ Verifiche: grep notifiche/orari puliti (ammessi: «notifiche dei social», fatti
 | R4 | minore | gestione-email/references/classificazione.md:61, :79 | Quando l'utente decide una dubbia o corregge verso 3 o 4, mettere anche "Esaminata" (in modalità attiva). | architecture § Etichetta "Esaminata" (R4) | corretto |
 | R5 | minore | gestione-email/references/azioni-gmail.md:72, § Verifiche fatte | Non verificati sul collegamento: parametri di visibilità di `create_label`, `-label:esaminata` su etichetta nascosta, nome nella ricerca. Elencarli in § Verifiche fatte come punti aperti da verificare alla prima esecuzione attiva. | architecture § Etichetta "Esaminata" (R5) | corretto |
 | R6 | minore | .agent-office/flow.mmd; architecture.md § Verifica | flow.mmd indietro; «id 1-15» in § Verifica. | architecture § Prove | corretto (orchestratore) |
+
+### Giro 1
+Esito: CONVERGE · bloccanti aperti: 0
+Verifiche: grep puliti (ammessi «notifiche dei social» e i fatti su `after:`); JSON validi; percorsi esistenti; id 1-17; frontmatter valido; nessuna regressione nel diff di eaba4ff. Prove non eseguite (miglioria 4 non accettata).
+Confermati risolti: R1, R2, R3, R4, R5, R6. Nessun finding aperto.
+
+### Integrazione
+Grep di architecture § Verifica puliti; 17 prove con file esistenti; tutti i JSON validi; SKILL.md con frontmatter valido; nessun dato personale; albero pulito sul branch `agent-office/esecuzione-singola` (nessun push).
