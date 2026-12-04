@@ -1,6 +1,6 @@
 # Avanzamento
 
-**Fase:** 3 — Review, giro 1/3, ciclo 2
+**Fase:** Completato (ciclo 2)
 
 Il ciclo 1 (esecuzione singola) è completato: storia nel commit 7775170.
 
@@ -26,3 +26,10 @@ Verifiche: grep puliti; JSON validi; id 1-18; percorsi esistenti; `id_etichetta_
 | R2 | minore | gestione-email/SKILL.md:88, references/azioni-gmail.md:111 | Il conteggio «Già esaminate e saltate» va fatto all'inizio, prima di mettere etichette (C2.11). | C2.11 | corretto |
 | R3 | minore | README.md:11-13 | Tabella dei livelli: livello 3 «Non fa nulla» e livelli 1-2 senza "Esaminata": aggiungere che ogni email esaminata riceve anche l'etichetta nascosta "Esaminata" (dubbie anche "Da decidere"). | C2.1 | corretto |
 | R4 | minore | gestione-email/SKILL.md:39, references/azioni-gmail.md:123 | Dubbie in sospeso: nel report solo i messaggi con "Da decidere", non gli altri della conversazione (C2.11). | C2.11 | corretto |
+
+### Giro 1 (ciclo 2)
+Esito: CONVERGE · bloccanti aperti: 0
+Confermati risolti: R1, R2, R3, R4. Nessun finding aperto; nessuna regressione.
+
+### Integrazione (ciclo 2)
+Grep puliti (ammessa «notifiche dei social»); 18 prove con file esistenti; JSON validi; frontmatter valido; nessun dato personale. Branch portato su `main` con fast-forward e push, su richiesta dell'utente («fai pure» per il ciclo precedente, stessa modalità).
