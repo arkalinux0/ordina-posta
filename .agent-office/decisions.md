@@ -37,6 +37,10 @@
 | D32 | Adattate anche le prove 4, 6, 8, 13, 14 (dubbie in "Da decidere"; `riesamina_tutto` dopo annulla e correzione; 13 non toglie "Esaminata") | Coerenza col contratto | builder 2.1 | 2 |
 | D33 | Casella 10: 12 email (3 liv.1, 2 liv.2, 4 liv.3 di cui 1 protetta, 1 liv.4, 2 dubbie); casella 11 senza normali per provare le sezioni vuote | Copertura del report | builder 2.1 | 2 |
 | D34 | Casella 15: mittente `notifiche@social-foto.example` → `avvisi@social-foto.example` | Grep di verifica; nessuna aspettativa lo citava | orchestratore | 2 |
+| D35 | In prova si dice anche che si metterebbe "Esaminata" dopo una decisione o correzione | Coerenza con la regola della modalità prova | builder R3/R4 | 3 |
+| D36 | Eccezione «in prova non si scrive `stato.json`» scritta una volta in § Modalità e ripetuta in breve dove si mette `riesamina_tutto` | Vale per correzioni, dubbie e annullamento | builder R2/R3 | 3 |
+| D37 | Punti da verificare alla prima esecuzione attiva in azioni-gmail.md § Verifiche fatte, con «Esito: da annotare» | R5 | builder R1/R5 | 3 |
+| D38 | Se `create_label` rifiuta i parametri di visibilità, si crea l'etichetta senza e lo si segnala nel report | Non bloccare l'esecuzione | builder R1/R5 | 3 |
 | D14 | Rete git: branch `agent-office/esecuzione-singola`, commit per ondata/giro/integrazione, nessun push | Miglioria 1 | orchestratore | 2 |
 
 ## Domande aperte

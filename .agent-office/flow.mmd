@@ -3,13 +3,16 @@ flowchart TD
     A(["L'utente lancia la skill in una sessione"]) --> B{"regole.md esiste?"}
     B -->|no| C["Primo uso: 15 esempi, l'utente corregge e conferma le regole"]
     C --> D
-    B -->|sì| D["search_threads in:inbox, tutte le pagine"]
-    D --> E["Per ogni email: livello secondo le regole"]
+    B -->|sì| D{"riesamina_tutto o richiesta 'riesamina tutto'?"}
+    D -->|no| D1["search_threads in:inbox -label:esaminata, tutte le pagine"]
+    D -->|sì| D2["search_threads in:inbox, tutte le pagine"]
+    D1 --> E["Per ogni messaggio (salta quelli già Esaminata, tranne se si riesamina): livello"]
+    D2 --> E
     E --> F{"Livello"}
     F -->|"1"| G["Etichetta Da eliminare, poi cestino"]
     F -->|"2"| H["Cestino"]
-    F -->|"4"| I["Stella"]
-    F -->|"3"| J["Nessuna azione"]
+    F -->|"4"| I["Stella + Esaminata"]
+    F -->|"3"| J["Esaminata"]
     F -->|"dubbia"| K["Nessuna azione, messa da parte"]
     G --> L{"Altre email?"}
     H --> L
@@ -17,9 +20,9 @@ flowchart TD
     J --> L
     K --> L
     L -->|sì| E
-    L -->|no| M[("stato.json: azioni per annulla")]
-    M --> N["Finito + report: importanti, cestino, lasciate, da decidere"]
+    L -->|no| M[("stato.json: azioni per annulla, riesamina_tutto = false")]
+    M --> N["Finito + report in chat e in ~/.claude/gestione-email/report/"]
     N --> O{"L'utente risponde?"}
-    O -->|"decide le dubbie"| P["Salva le regole e applica i livelli"]
+    O -->|"decide le dubbie o corregge"| P["Salva le regole, applica i livelli, riesamina_tutto = true"]
     O -->|"chiude la sessione"| Q(["Fine; si rilancia quando arrivano tante email"])
     P --> Q

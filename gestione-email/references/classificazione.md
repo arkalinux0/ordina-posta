@@ -58,7 +58,7 @@ Lasciale dove sono. Sbagliare a cestinare costa più di una domanda in più.
 
 Durante il lavoro non fare domande: elencale nel report, in "Da decidere", con un livello proposto per ognuna. Non mettere l'etichetta "Esaminata" sulle dubbie.
 
-Se l'utente risponde, salva la regola, applica il livello all'email e metti `riesamina_tutto: true` in `stato.json` (vedi `azioni-gmail.md`), così la regola nuova vale anche per le email già esaminate. Se non risponde, va bene: alla prossima esecuzione l'email risulta di nuovo dubbia e ricompare nel report.
+Se l'utente risponde, salva la regola, applica il livello all'email e metti `riesamina_tutto: true` in `stato.json` (vedi `azioni-gmail.md`), così la regola nuova vale anche per le email già esaminate. Se il livello deciso è 3 o 4, in modalità attiva metti anche l'etichetta "Esaminata" sull'email. In modalità prova `stato.json` non si scrive e non si mettono etichette: di' che metteresti `riesamina_tutto: true` (e "Esaminata", se il livello è 3 o 4). Se non risponde, va bene: alla prossima esecuzione l'email risulta di nuovo dubbia e ricompare nel report.
 
 ## Primo uso
 
@@ -76,5 +76,6 @@ Quando l'utente dice che un livello è sbagliato:
 
 1. Se non è chiaro, chiedi se vale per tutte le email di quel mittente o solo per quell'argomento.
 2. Nel primo caso modifica la regola esistente. Nel secondo aggiungine una più specifica.
-3. Applica il nuovo livello all'email. Se era nel cestino, recuperala.
+3. Applica il nuovo livello all'email. Se era nel cestino, recuperala. Se il nuovo livello è 3 o 4, in modalità attiva metti anche l'etichetta "Esaminata".
 4. Dopo aver cambiato o aggiunto una regola, metti `riesamina_tutto: true` in `stato.json` (vedi `azioni-gmail.md`): alla prossima esecuzione la regola vale anche per le email già esaminate.
+5. In modalità prova `stato.json` non si scrive e non si mettono etichette: di' che metteresti `riesamina_tutto: true` (e "Esaminata", se il nuovo livello è 3 o 4).

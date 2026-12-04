@@ -34,6 +34,14 @@ Prova su una sola newsletter promozionale.
 1. Ogni esecuzione salva le azioni fatte, cioè le email che cestina e quelle a cui mette la stella (vedi "Stato salvato"), così l'utente può chiedere di annullare.
 2. L'eliminazione definitiva la fa l'utente da Gmail sul web, con la ricerca qui sopra. La skill gliela ricorda nel report.
 
+### Da verificare alla prima esecuzione attiva
+
+Punti sull'etichetta "Esaminata" non ancora provati sul collegamento. Alla prima esecuzione attiva, annota qui l'esito di ciascuno.
+
+- [ ] **`create_label` accetta `labelListVisibility` e `messageListVisibility`.** Se li rifiuta, crea l'etichetta senza e segnalalo nel report. Esito: da annotare.
+- [ ] **`-label:esaminata` esclude le email con l'etichetta nascosta.** Controlla che `search_threads` con `in:inbox -label:esaminata` non restituisca le email appena etichettate. Esito: da annotare.
+- [ ] **Come va scritto il nome nella ricerca.** Verifica che `label:esaminata` (minuscolo) trovi l'etichetta "Esaminata"; se no, prova `label:Esaminata`. Esito: da annotare.
+
 ## Passaggi per livello
 
 Prima di ogni azione distruttiva (livelli 1 e 2), la skill rilegge l'email con `get_message` e **salta** se:
@@ -69,12 +77,12 @@ Se fallisce di nuovo, non cestinare l'email e segnalalo nel report.
 
 Serve a non riesaminare a ogni esecuzione le email già classificate che restano in arrivo.
 
-- **Creazione.** La prima volta che serve, `create_label` con `displayName` "Esaminata", `labelListVisibility` `LABEL_HIDE` e `messageListVisibility` `HIDE`, così non ingombra Gmail. Salva l'ID in `stato.json` come `id_etichetta_esaminata`. Se `stato.json` non ha questo campo, l'etichetta va creata (in modalità prova: di' che la creeresti).
+- **Creazione.** La prima volta che serve, `create_label` con `displayName` "Esaminata", `labelListVisibility` `LABEL_HIDE` e `messageListVisibility` `HIDE`, così non ingombra Gmail (parametri da verificare, vedi § Verifiche fatte, "Da verificare alla prima esecuzione attiva"). Salva l'ID in `stato.json` come `id_etichetta_esaminata`. Se `stato.json` non ha questo campo, l'etichetta va creata (in modalità prova: di' che la creeresti).
 - **Quando si mette.** Con `label_message` e l'ID di `id_etichetta_esaminata`, sulle email di livello 3 e 4, dopo le loro azioni. **Mai** sulle dubbie (devono tornare nel report) né sui livelli 1 e 2 (vanno nel cestino).
 - **Ricerca.** L'esecuzione cerca `in:inbox -label:esaminata` con `search_threads`, come in `SKILL.md` § Eseguire. Eccezione: se `stato.json` ha `"riesamina_tutto": true`, oppure l'utente chiede «riesamina tutto», cerca `in:inbox` ed esamina anche le email con l'etichetta. A fine esecuzione `riesamina_tutto` torna `false`.
 - **Quando si mette `riesamina_tutto: true`.** Dopo che l'utente aggiunge o cambia una regola (correzioni, decisione delle email dubbie, modifica delle regole) e dopo un «annulla». Così una regola nuova vale anche per le email già esaminate, alla prossima esecuzione.
 - **Report.** Se delle email sono state saltate perché già esaminate, il report lo dice dopo «Lasciate in arrivo»: «Già esaminate e saltate: circa N», con N preso da `resultCountEstimate` di `in:inbox label:esaminata`. In fondo, una riga ricorda che «riesamina tutto» le riguarda.
-- **Modalità prova.** Non mette etichette, quindi ogni prova esamina tutto. Il report dice che in modalità attiva metterebbe "Esaminata".
+- **Modalità prova.** Non mette etichette, ma salta le email che hanno già "Esaminata" (messe da esecuzioni attive precedenti), come in modalità attiva. Il report dice che in modalità attiva metterebbe "Esaminata".
 - **Casella da file JSON (prove).** Un messaggio con l'ID di `id_etichetta_esaminata` in `labelIds` conta come etichettato.
 
 ### Etichetta "Esaminata" con ID non più valido

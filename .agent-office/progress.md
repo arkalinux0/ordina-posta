@@ -1,6 +1,6 @@
 # Avanzamento
 
-**Fase:** 3 — Review, review iniziale
+**Fase:** 3 — Review, giro 1/3 (correzione minori)
 
 <!-- 0 Intake · 1 Architettura (checkpoint) · 2 Build, ondata N/M · 3 Review, giro N/3 · 4 Integrazione · Completato -->
 
@@ -26,3 +26,16 @@
      La tabella dell'ultima sezione elenca tutti i finding ancora aperti.
      Stato di un finding: aperto · corretto (lo segna l'orchestratore quando il builder lo riporta risolto)
      · riaperto (il reviewer l'ha trovato non risolto). Quelli confermati risolti escono dalla tabella. -->
+
+### Review iniziale
+Esito: CONVERGE · bloccanti aperti: 0
+Verifiche: grep notifiche/orari puliti (ammessi: «notifiche dei social», fatti su `after:`); JSON validi; percorsi esistenti; id 1-17 una volta; frontmatter valido; file cancellati; conteggi delle caselle 10, 11, 16 tornano con le aspettative. Prove non eseguite (miglioria 4 non accettata).
+
+| ID | Gravità | Dove | Problema | Rif. | Stato |
+|----|---------|------|----------|------|-------|
+| R1 | minore | gestione-email/references/azioni-gmail.md:77 (e architecture.md) | «Non mette etichette, quindi ogni prova esamina tutto» contraddice SKILL.md:26 e la prova 16: in prova si saltano le email che hanno già "Esaminata". Allineare a architecture.md § Etichetta "Esaminata" (Modalità prova, corretta). | architecture § Etichetta "Esaminata" | corretto |
+| R2 | minore | gestione-email/SKILL.md:36 | Messaggi di conversazioni ricomparse: con Gmail vero manca «salta i messaggi che hanno già "Esaminata", tranne quando si riesamina tutto». Vedi architecture.md § Etichetta "Esaminata" (R2). | architecture § Esecuzione passo 2 | corretto |
+| R3 | minore | gestione-email/SKILL.md:27, :42; references/classificazione.md:61, :80 | In prova `stato.json` non si scrive, ma correzioni e dubbie dicono di mettere `riesamina_tutto: true` senza eccezioni: in prova «di' che lo metteresti». | architecture § Etichetta "Esaminata" (R3) | corretto |
+| R4 | minore | gestione-email/references/classificazione.md:61, :79 | Quando l'utente decide una dubbia o corregge verso 3 o 4, mettere anche "Esaminata" (in modalità attiva). | architecture § Etichetta "Esaminata" (R4) | corretto |
+| R5 | minore | gestione-email/references/azioni-gmail.md:72, § Verifiche fatte | Non verificati sul collegamento: parametri di visibilità di `create_label`, `-label:esaminata` su etichetta nascosta, nome nella ricerca. Elencarli in § Verifiche fatte come punti aperti da verificare alla prima esecuzione attiva. | architecture § Etichetta "Esaminata" (R5) | corretto |
+| R6 | minore | .agent-office/flow.mmd; architecture.md § Verifica | flow.mmd indietro; «id 1-15» in § Verifica. | architecture § Prove | corretto (orchestratore) |

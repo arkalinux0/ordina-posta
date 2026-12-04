@@ -101,7 +101,11 @@ Serve a non riesaminare a ogni esecuzione le email già classificate che restano
 - **Ricerca (passo 2 dell'esecuzione):** `in:inbox -label:esaminata`. Eccezione: se `stato.json` ha `"riesamina_tutto": true`, oppure l'utente chiede «riesamina tutto», si cerca `in:inbox` e si esaminano anche le email con l'etichetta; a fine esecuzione `riesamina_tutto` torna `false`.
 - **Quando si mette `riesamina_tutto: true`:** dopo che l'utente aggiunge o cambia una regola (correzioni, decisione delle dubbie, modifica delle regole) e dopo un «annulla». Così una regola nuova vale anche per le email già esaminate, alla prossima esecuzione.
 - **Report:** se delle email sono state saltate perché già esaminate, il report lo dice in una riga dopo «Lasciate in arrivo»: «Già esaminate e saltate: circa N» (N da `resultCountEstimate` di `in:inbox label:esaminata`). In fondo, una riga ricorda che «riesamina tutto» le riguarda.
-- **Modalità prova:** non mette etichette, quindi ogni prova esamina tutto; nel report dice che in modalità attiva metterebbe "Esaminata".
+- **Modalità prova:** non mette etichette, ma salta le email che hanno già "Esaminata" (messe da esecuzioni attive precedenti), come in modalità attiva; nel report dice che in modalità attiva metterebbe "Esaminata".
+- **Messaggi di conversazioni ricomparse (R2):** `search_threads` restituisce conversazioni intere; se una conversazione ricompare per un messaggio nuovo, i suoi messaggi che hanno già "Esaminata" si saltano e non si contano tra gli esaminati, tranne quando si riesamina tutto. Vale sia con Gmail sia con la casella da file JSON.
+- **`riesamina_tutto` in modalità prova (R3):** in prova `stato.json` non si scrive, quindi non si mette `riesamina_tutto`: si dice che lo si metterebbe. Vale per correzioni, decisione delle dubbie e annullamento.
+- **Livello deciso dall'utente (R4):** quando l'utente decide una dubbia o corregge un'email verso il livello 3 o 4, insieme al livello si mette anche "Esaminata" (in modalità attiva).
+- **Da verificare alla prima esecuzione attiva (R5):** che `create_label` accetti `labelListVisibility`/`messageListVisibility`, che `-label:esaminata` escluda le email con l'etichetta nascosta, e come va scritto il nome nella ricerca. `azioni-gmail.md` § Verifiche fatte li elenca come punti aperti, con l'esito da annotare.
 - **Annullare:** non toglie "Esaminata"; mette `riesamina_tutto: true`.
 - **Casella da file JSON (prove):** un messaggio con l'ID di `id_etichetta_esaminata` in `labelIds` conta come etichettato.
 
@@ -159,7 +163,7 @@ Italiano semplice, frasi brevi, come i file attuali. Nessun dato personale: domi
 - Nessuna traccia di notifiche e orari fissi: `grep -rniE 'notific|PushNotification|orari fissi|CronCreate|a orari|non è presente|Da chiedere' gestione-email README.md` → nessun risultato, tranne la parola «notifiche» negli esempi di livello 2 («notifiche dei social») in classificazione.md.
 - Nessuna ricerca incrementale: `grep -rniE 'giorno prima|ora di inizio|ultime 24 ore|after:' gestione-email` → nessun risultato nei documenti della skill. In `azioni-gmail.md` § Verifiche fatte possono restare i fatti verificati su `after:`.
 - JSON validi: `python3 -m json.tool` su `evals/evals.json`, `evals/files/*.json`, `evals/files/caselle/*.json`.
-- Ogni percorso in `files` di `evals.json` esiste (dalla cartella `gestione-email/`); id 1-15 presenti una volta.
+- Ogni percorso in `files` di `evals.json` esiste (dalla cartella `gestione-email/`); id 1-17 presenti una volta.
 - La regola di ricerca è `in:inbox -label:esaminata` (o `in:inbox` con riesamina) e dice la stessa cosa in SKILL.md e azioni-gmail.md.
 - Il reviewer **non** esegue le prove (miglioria 4 non accettata): controlla solo che documenti e prove siano coerenti.
 
