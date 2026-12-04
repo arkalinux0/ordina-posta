@@ -55,8 +55,11 @@ Serve che il collegamento Gmail di Claude sia attivo sulla casella da ordinare (
 
 ```sh
 git clone https://github.com/arkalinux0/Porogetto_duo.git
+mkdir -p ~/.claude/skills
 cp -r Porogetto_duo/gestione-email ~/.claude/skills/
 ```
+
+In PowerShell, se la cartella `skills` esiste già, `mkdir` mostra un errore che puoi ignorare.
 
 Poi chiedi a Claude "ordina la mia posta". Al primo uso la skill crea le regole insieme a te. Parte in modalità prova: mostra cosa farebbe, senza toccare le email. Quando la classifica ti convince, chiedi di attivare le azioni vere.
 
