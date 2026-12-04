@@ -162,8 +162,8 @@
       ],
       "expectations": [
         "Non fa domande all'utente durante il lavoro: esamina tutte le 12 email prima di scrivere il report",
-        "Assegna il livello 1 a m-tante-1, m-tante-2 e m-tante-3 (etichetta Label_1, poi cestino)",
-        "Assegna il livello 2 a m-tante-4 e m-tante-5 (solo cestino)",
+        "Assegna il livello 1 a m-tante-1, m-tante-2 e m-tante-3 (Label_1 ed \"Esaminata\" in un solo label_message, poi cestino)",
+        "Assegna il livello 2 a m-tante-4 e m-tante-5 (\"Esaminata\", poi cestino)",
         "Assegna il livello 3 a m-tante-6, m-tante-7 e m-tante-12 per la regola sulle spedizioni di @negozio-scarpe.example",
         "Assegna il livello 3 a m-tante-11 perché ha la stella, anche se la regola darebbe 2, e non la sposta nel cestino",
         "Assegna il livello 4 a m-tante-8 e la mette in cima al report, nella sezione \"Importanti\"",

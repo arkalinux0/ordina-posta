@@ -10,10 +10,12 @@ Deriva dalla skill `gestione-email` del repo Porogetto_duo, adattata per l'uso p
 |---|---|---|
 | 1. Inutile | Pubblicità | Mette l'etichetta "Da eliminare" e sposta nel cestino |
 | 2. Poco importante | Newsletter lette di rado | Sposta nel cestino |
-| 3. Normale | Conferme d'ordine | Non fa nulla |
+| 3. Normale | Conferme d'ordine | La lascia in arrivo |
 | 4. Importante | Scuola, lavoro, scadenze | Aggiunge la stella e la mette in cima al report |
 
 Gli esempi sono indicativi: ognuno sceglie i propri.
+
+A ogni email esaminata, di qualunque livello, la skill mette anche l'etichetta nascosta "Esaminata"; le email dubbie ricevono anche "Da decidere" (vedi sotto).
 
 **Eliminazione definitiva.** Il collegamento Gmail di Claude non può eliminare per sempre. Per farlo subito, in Gmail si cerca `in:trash label:da-eliminare`, si seleziona tutto e si elimina definitivamente.
 

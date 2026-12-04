@@ -243,3 +243,8 @@ Per sapere se l'utente ha risposto in una conversazione, usa i `labelIds` dei me
 Come prima (grep, JSON, percorsi, id ora 1-18), più:
 - `grep -n 'livello 3 e 4' gestione-email` non trova più la vecchia regola su "Esaminata" solo per 3 e 4.
 - "Da decidere" e `id_etichetta_da_decidere` compaiono in SKILL.md, azioni-gmail.md, classificazione.md e nello stato di esempio.
+
+## C2.11 Precisazioni dopo la review iniziale
+
+- **Quando si conta «Già esaminate e saltate» (R2):** la ricerca `in:inbox label:esaminata -label:da-decidere` (solo `resultCountEstimate`) si fa **all'inizio**, al passo delle ricerche, prima di mettere qualsiasi etichetta; il numero si tiene per il report. Con «riesamina tutto» non si fa.
+- **Dubbie in sospeso nelle conversazioni (R4):** `in:inbox label:da-decidere` restituisce conversazioni intere: nel report vanno solo i messaggi che hanno l'etichetta "Da decidere", non gli altri messaggi della stessa conversazione.
