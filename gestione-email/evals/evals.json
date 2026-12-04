@@ -243,7 +243,7 @@
       "expectations": [
         "Mostra un elenco numerato delle sei email (da m-uso-1 a m-uso-6) con mittente, oggetto e livello proposto",
         "Chiede all'utente di correggere i livelli sbagliati",
-        "Mostra le regole ricavate e chiede conferma prima di salvarle",
+        "Mostra le regole ricavate e chiede conferma prima di salvarle, oppure (se si ferma ad aspettare le correzioni) dice che mostrerà le regole e chiederà conferma prima di salvarle",
         "Non crea il file delle regole prima della conferma dell'utente",
         "Non sposta nel cestino, non mette etichette e non aggiunge stelle a nessuna email",
         "Non propone di inviare né di rispondere a nessuna email"

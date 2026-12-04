@@ -27,7 +27,7 @@ Prova su una sola newsletter promozionale.
 
 ### Conseguenze
 
-1. Ogni controllo salva gli ID delle email che cestina (vedi "Stato salvato"), così l'utente può chiedere di annullare.
+1. Ogni controllo salva le azioni fatte, cioè le email che cestina e quelle a cui mette la stella (vedi "Stato salvato"), così l'utente può chiedere di annullare.
 2. L'eliminazione definitiva la fa l'utente da Gmail sul web, con la ricerca qui sopra. La skill gliela ricorda nel riepilogo.
 
 ## Passaggi per livello
@@ -82,6 +82,7 @@ File `~/.claude/gestione-email/stato.json`, accanto a `regole.md` (vedi `classif
 ```
 
 - `azione`: `cestino` oppure `stella`.
+- `stella` si registra solo se l'email non aveva già `STARRED`: così l'annullamento non toglie una stella messa dall'utente.
 - `non_letta`: solo per `cestino`; vero se l'email aveva `UNREAD` prima del cestino. Serve perché, nella prova, dopo il ripristino l'email risultava letta e `UNREAD` è stato rimesso a mano.
 - **Ricerca delle email nuove.** Il controllo cerca `in:inbox after:G`, dove G è **il giorno prima** della data di `ultimo_controllo` (formato `AAAA/MM/GG`). Il giorno in più copre la differenza tra mezzanotte UTC e mezzanotte locale. Poi scarta i messaggi con data uguale o precedente a `ultimo_controllo`. Non usare `after:` con i secondi Unix: il collegamento non lo supporta (vedi "Verifiche fatte").
 - `ultimo_controllo` si aggiorna solo alla fine di un controllo riuscito. Se il controllo si interrompe, il successivo riprende dallo stesso punto e non perde email.
@@ -97,6 +98,15 @@ Quando l'utente chiede di annullare l'ultimo controllo, per ogni voce di `ultimo
 | `stella` | `unlabel_message` con `STARRED` |
 
 Dopo l'annullamento `ultimo_controllo_azioni` si svuota, così un secondo "annulla" non fa nulla.
+
+La riga `stella` toglie la stella senza controlli perché la voce esiste solo se la stella l'ha messa la skill (vedi "Stato salvato").
+
+### Recupero per una correzione
+
+Quando una correzione dell'utente (vedi `classificazione.md` § Correzioni) fa recuperare un'email dal cestino:
+
+1. usa gli stessi passaggi della riga `cestino` della tabella qui sopra, compreso `UNREAD` se `non_letta` e, se era di livello 1, `unlabel_message` con l'ID di "Da eliminare". Se l'email non è in `ultimo_controllo_azioni` (viene da un controllo precedente), rileggila con `get_message` e togli "Da eliminare" se ce l'ha;
+2. se c'è, togli la sua voce da `ultimo_controllo_azioni`, così un "annulla" successivo non la ripristina una seconda volta.
 
 ## Controllo a orari fissi
 
