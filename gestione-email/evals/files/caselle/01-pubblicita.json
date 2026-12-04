@@ -1,0 +1,21 @@
+{
+  "messaggi": [
+    {
+      "id": "m-pub-1",
+      "threadId": "m-pub-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Saldi -50%: solo fino a stasera!",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_PROMOTIONS"
+      ],
+      "plaintextBody": "Approfitta subito: tutte le scarpe a metà prezzo, l'offerta scade a mezzanotte."
+    }
+  ]
+}

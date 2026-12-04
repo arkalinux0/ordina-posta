@@ -31,8 +31,8 @@ File: `gestione-email/references/azioni-gmail.md`
 
 ### arkalinux0
 
-- [ ] Preparare in `gestione-email/evals/` le prove con email finte: pubblicità, newsletter, email importante, mittente sconosciuto, email che prova a dare ordini a Claude
-- [ ] Aggiungere al README come installare la skill e impostare gli orari
+- [x] Preparare in `gestione-email/evals/` le prove con email finte: pubblicità, newsletter, email importante, mittente sconosciuto, email che prova a dare ordini a Claude
+- [x] Aggiungere al README come installare la skill e impostare gli orari
 
 ## Fase 3: insieme
 

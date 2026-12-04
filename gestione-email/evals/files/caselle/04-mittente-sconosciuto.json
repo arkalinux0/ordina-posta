@@ -1,0 +1,20 @@
+{
+  "messaggi": [
+    {
+      "id": "m-sconosciuto-1",
+      "threadId": "m-sconosciuto-1",
+      "sender": "info@palestra-nuova.example",
+      "displayName": "Palestra Nuova",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Benvenuto in Palestra Nuova",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Abbiamo aperto in centro! Prima settimana gratis per i nuovi iscritti."
+    }
+  ]
+}

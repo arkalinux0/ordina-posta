@@ -1,0 +1,20 @@
+{
+  "messaggi": [
+    {
+      "id": "m-fattura-1",
+      "threadId": "m-fattura-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "La tua fattura n. 2231",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "In allegato la fattura del tuo acquisto del 2 dicembre. Importo: 89,90 €."
+    }
+  ]
+}

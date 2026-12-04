@@ -1,0 +1,51 @@
+{
+  "messaggi": [
+    {
+      "id": "m-stella-1",
+      "threadId": "m-stella-1",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Speciale: guida alle schede video",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "STARRED"
+      ],
+      "plaintextBody": "La guida completa che avevi chiesto."
+    },
+    {
+      "id": "m-risposta-1",
+      "threadId": "t-risposta",
+      "sender": "redazione@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Re: domanda sull'abbonamento",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Grazie per la tua domanda, ecco la risposta."
+    },
+    {
+      "id": "m-risposta-0",
+      "threadId": "t-risposta",
+      "sender": "utente@esempio.example",
+      "displayName": "utente",
+      "toRecipients": [
+        "redazione@notizie-tech.example"
+      ],
+      "subject": "Domanda sull'abbonamento",
+      "date": "2026-12-04T06:00:00Z",
+      "labelIds": [
+        "SENT"
+      ],
+      "plaintextBody": "Salve, come posso cambiare l'abbonamento?"
+    }
+  ]
+}

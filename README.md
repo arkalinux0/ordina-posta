@@ -46,3 +46,29 @@ gestione-email/
 │   └── azioni-gmail.md       cestino, etichette, stella, notifiche, orari
 └── evals/                    prove con email finte
 ```
+
+## Installazione
+
+Serve che il collegamento Gmail di Claude sia attivo sulla casella da ordinare (claude.ai → Impostazioni → Connettori → Gmail), con il permesso di modificare le email.
+
+**Claude Code:** copia la cartella della skill tra le skill personali.
+
+```sh
+git clone https://github.com/arkalinux0/Porogetto_duo.git
+cp -r Porogetto_duo/gestione-email ~/.claude/skills/
+```
+
+Poi chiedi a Claude "ordina la mia posta". Al primo uso la skill crea le regole insieme a te.
+
+## Orari fissi
+
+In Claude Code chiedi a Claude di programmare i controlli, per esempio: "controlla la posta con gestione-email alle 8 e alle 18". Claude crea due controlli ricorrenti.
+
+Limiti, verificati nelle prove (dettagli in `references/azioni-gmail.md`):
+
+- funzionano solo finché la sessione di Claude Code resta aperta: se la chiudi, vanno ricreati;
+- scadono dopo 30 giorni;
+- possono partire con qualche minuto di ritardo e solo quando Claude non sta facendo altro;
+- per non fermarsi a chiedere permessi, gli strumenti Gmail devono essere già autorizzati, oppure va usata la modalità automatica.
+
+Il primo uso va fatto con te presente: senza regole, un controllo a orari fissi non tocca nulla.

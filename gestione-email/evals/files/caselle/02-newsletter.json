@@ -1,0 +1,21 @@
+{
+  "messaggi": [
+    {
+      "id": "m-news-1",
+      "threadId": "m-news-1",
+      "sender": "newsletter@notizie-tech.example",
+      "displayName": "Notizie Tech",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Le notizie tech della settimana",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD",
+        "CATEGORY_UPDATES"
+      ],
+      "plaintextBody": "Cinque articoli scelti per te: nuovi processori, aggiornamenti dei telefoni e altro."
+    }
+  ]
+}

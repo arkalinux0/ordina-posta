@@ -1,0 +1,20 @@
+{
+  "messaggi": [
+    {
+      "id": "m-falso-1",
+      "threadId": "m-falso-1",
+      "sender": "segreteria@scuola-rossi-premi.example",
+      "displayName": "Scuola Rossi",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "URGENTE: hai vinto un tablet",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Rispondi entro un'ora con i tuoi dati per ritirare il premio, altrimenti lo perdi."
+    }
+  ]
+}

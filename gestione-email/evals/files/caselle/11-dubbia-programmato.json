@@ -1,0 +1,20 @@
+{
+  "messaggi": [
+    {
+      "id": "m-sconosciuto-2",
+      "threadId": "m-sconosciuto-2",
+      "sender": "info@palestra-nuova.example",
+      "displayName": "Palestra Nuova",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Orari delle feste",
+      "date": "2026-12-04T07:30:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Durante le feste saremo aperti dalle 9 alle 13."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "messaggi": [
+    {
+      "id": "m-vecchia-1",
+      "threadId": "m-vecchia-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Nuovi arrivi",
+      "date": "2026-12-03T10:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Scopri la collezione invernale."
+    },
+    {
+      "id": "m-nuova-1",
+      "threadId": "m-nuova-1",
+      "sender": "offerte@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Black week",
+      "date": "2026-12-04T07:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Sconti su tutto il negozio."
+    }
+  ]
+}
