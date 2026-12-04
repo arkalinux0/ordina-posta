@@ -22,7 +22,7 @@ Gli esempi sono indicativi: ognuno sceglie i propri.
 ## Come si usa
 
 1. Apri una sessione di Claude Code e chiedi "ordina la mia posta".
-2. La skill esamina tutte le email in arrivo non ancora esaminate e applica le regole. Durante il lavoro non fa domande: le email dubbie le lascia dove sono e le mette da parte.
+2. La skill esamina tutte le email in arrivo non ancora esaminate e applica le regole. Durante il lavoro non fa domande: le email dubbie le lascia dove sono e, in modalità attiva, le segna con l'etichetta "Da decidere".
 3. Alla fine scrive «Finito» e il report: prima le importanti, poi quante email ha cestinato e quante ha lasciato in arrivo, poi le email da decidere, con un livello proposto per ognuna.
 4. Se vuoi, rispondi per decidere le email dubbie: la skill salva la regola e la applica. Altrimenti chiudi la sessione. Le dubbie non decise ricompaiono nel report della volta dopo.
 5. Quando hai di nuovo tante email, rilancia la skill.
@@ -31,17 +31,29 @@ Gli esempi sono indicativi: ognuno sceglie i propri.
 
 **Correzioni.** Se un livello è sbagliato, diglielo: la skill aggiorna la regola e sistema l'email. Puoi anche chiedere di annullare l'ultima esecuzione.
 
-## L'etichetta "Esaminata"
+## Le etichette "Esaminata" e "Da decidere"
 
-Per non riesaminare ogni volta le stesse email, la skill mette l'etichetta "Esaminata" sulle email normali e importanti (livelli 3 e 4) che restano in arrivo. Le esecuzioni successive le saltano, e il report dice quante ne ha saltate.
+Ogni email che la skill esamina riceve l'etichetta "Esaminata", qualunque sia il livello: anche quelle che finiscono nel cestino e quelle dubbie. Le email dubbie ricevono anche "Da decidere".
 
-- L'etichetta è nascosta: non compare nell'elenco delle etichette né sulle email in Gmail.
-- Non va mai sulle email dubbie, così tornano nel report finché non decidi.
-- Se cambi una regola, correggi un livello, decidi un'email dubbia o annulli l'ultima esecuzione, la volta dopo la skill riesamina tutta la posta in arrivo, comprese le email già esaminate. Puoi chiederlo anche tu: "riesamina tutto".
+- **"Esaminata" è nascosta:** non compare nella colonna delle etichette (solo sotto «Altro») né sulle email in Gmail.
+- **"Da decidere" è visibile:** puoi ritrovare le email dubbie anche in Gmail, cliccando sull'etichetta.
+- Le etichette si creano la prima volta che servono. Se esistono già, per esempio dopo una reinstallazione, la skill usa quelle.
+
+**Quando la rilanci** la skill legge le etichette invece di riesaminare tutto:
+
+- esamina solo le email in arrivo senza "Esaminata", cioè quelle nuove;
+- le email con "Da decidere" non le riesamina: le rimette nel report, tra quelle da decidere;
+- le altre email già esaminate le salta, e il report dice quante sono.
+
+Quando decidi un'email dubbia, la skill applica il livello e toglie "Da decidere".
+
+**Se la sessione si chiude a metà**, non si perde nulla: le email già esaminate hanno l'etichetta, quindi al rilancio la skill riprende dalle altre. Lo stato viene salvato ogni 50 email, così puoi annullare anche un'esecuzione interrotta.
+
+**Riesaminare tutto.** Se cambi una regola, correggi un livello, decidi un'email dubbia o annulli l'ultima esecuzione, la volta dopo la skill riesamina tutta la posta in arrivo, comprese le email già esaminate, così le regole nuove valgono anche per loro. Puoi chiederlo anche tu: "riesamina tutto".
 
 ## Modalità prova e attiva
 
-La skill parte in modalità prova: mostra cosa farebbe, senza toccare le email e senza mettere etichette. Quando la classifica ti convince, chiedi di attivare le azioni vere. Anche in modalità attiva puoi chiedere una prova.
+La skill parte in modalità prova: mostra cosa farebbe, senza toccare le email e senza mettere etichette ("Da eliminare", "Esaminata" e "Da decidere"). Quando la classifica ti convince, chiedi di attivare le azioni vere. Anche in modalità attiva puoi chiedere una prova.
 
 ## Report salvati
 

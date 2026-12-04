@@ -1,0 +1,37 @@
+{
+  "messaggi": [
+    {
+      "id": "m-sospeso-1",
+      "threadId": "m-sospeso-1",
+      "sender": "eventi@cinema-centrale.example",
+      "displayName": "Cinema Centrale",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "La programmazione di dicembre",
+      "date": "2026-12-02T16:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "Label_2",
+        "Label_3"
+      ],
+      "plaintextBody": "Ecco i film di dicembre. Con il codice CINEMA25 il biglietto costa 5 euro il martedì."
+    },
+    {
+      "id": "m-sospeso-2",
+      "threadId": "m-sospeso-2",
+      "sender": "spedizioni@negozio-scarpe.example",
+      "displayName": "Negozio Scarpe",
+      "toRecipients": [
+        "utente@esempio.example"
+      ],
+      "subject": "Il tuo ordine è stato spedito",
+      "date": "2026-12-04T09:00:00Z",
+      "labelIds": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "plaintextBody": "Il tuo ordine del 2 dicembre è partito e arriverà entro tre giorni."
+    }
+  ]
+}

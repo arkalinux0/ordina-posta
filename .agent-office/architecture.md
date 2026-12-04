@@ -173,3 +173,73 @@ Italiano semplice, frasi brevi, come i file attuali. Nessun dato personale: domi
 2. Etichetta "Esaminata" sulle email normali, così le esecuzioni successive le saltano (`in:inbox -label:esaminata`) — costo: un'etichetta in più in Gmail e qualche riga di regole · beneficio: con tante email l'esecuzione è molto più veloce, ma una regola cambiata non vale per le email già esaminate.
 3. Report salvato anche in un file, `~/.claude/gestione-email/report/AAAA-MM-GG-HHMM.md` — costo: basso · beneficio: resta dopo che chiudi la sessione.
 4. Eseguire davvero alcune prove durante la review, come l'altra volta — costo: qualche minuto · beneficio: si vede che la skill si comporta come previsto.
+
+---
+
+# Ciclo 2 — Un'etichetta su ogni email esaminata
+
+Richiesta dell'utente (4 dicembre 2026): «ogni volta che un'email viene controllata deve prendere un tag, così quando viene rilanciato l'agente basta leggere il tag», e migliorare tutto il resto che serve. **Questo ciclo prevale sulle sezioni precedenti dove le contraddice.**
+
+## C2.1 Etichette
+
+| Etichetta | Visibilità | Su quali email | Quando |
+|---|---|---|---|
+| "Esaminata" | nascosta (`LABEL_HIDE`, `HIDE`) | **tutte** le email esaminate: livelli 1, 2, 3, 4 e dubbie | Subito dopo aver deciso, insieme alle azioni del livello |
+| "Da decidere" | visibile (`LABEL_SHOW`, `SHOW`), così l'utente le vede anche in Gmail | solo le dubbie | Insieme a "Esaminata" |
+| "Da eliminare" | invariata | livello 1 | invariato |
+
+- **Livello 1:** un solo `label_message` con gli ID di "Da eliminare" ed "Esaminata", poi `trash_message`.
+- **Livello 2:** `label_message` con "Esaminata", poi `trash_message`.
+- **Livello 3:** `label_message` con "Esaminata".
+- **Livello 4:** `label_message` con `STARRED` ed "Esaminata".
+- **Dubbia:** `label_message` con "Esaminata" e "Da decidere". Nessun'altra azione.
+- In **modalità prova** non si mette nessuna etichetta: il report dice quali metterebbe.
+
+## C2.2 Rilancio: leggere le etichette
+
+1. **Email nuove:** `in:inbox -label:esaminata`, tutte le pagine, esaminate come prima.
+2. **Dubbie in sospeso:** `in:inbox label:da-decidere`, tutte le pagine. **Non si riesaminano:** si leggono solo mittente e oggetto dai risultati della ricerca e si elencano nel report in "Da decidere", con un livello proposto. Se nel frattempo è stata salvata una regola che le copre, si applica il livello (vedi C2.4).
+3. Le email con "Esaminata" e senza "Da decidere" non si toccano e non si leggono: si contano soltanto («Già esaminate e saltate: circa N»).
+4. **Riesamina tutto** (`riesamina_tutto: true` o richiesta dell'utente): `in:inbox`, si riesaminano tutte, comprese le dubbie in sospeso. Le etichette già presenti restano; se una dubbia ora ha una regola, si toglie "Da decidere".
+
+## C2.3 Trovare o creare le etichette
+
+Prima di creare un'etichetta, cercala per nome con `list_labels`: se esiste già (anche senza ID in `stato.json`, per esempio dopo una reinstallazione), usa quella. Solo se manca, `create_label`. Vale per tutte e tre. Gli ID si salvano in `stato.json` (`id_etichetta_da_eliminare`, `id_etichetta_esaminata`, `id_etichetta_da_decidere`) e servono solo a evitare la ricerca a ogni esecuzione. Se un ID salvato non vale più, stesso recupero di oggi.
+
+## C2.4 Decisioni dell'utente sulle dubbie
+
+Quando l'utente decide il livello di una dubbia: salva la regola, applica le azioni del livello, togli "Da decidere" (`unlabel_message`), lascia "Esaminata". Poi `riesamina_tutto: true` come oggi (in prova: lo dice).
+
+## C2.5 Esecuzione interrotta
+
+Se la sessione si chiude a metà, le email già etichettate non vengono riesaminate al rilancio: l'esecuzione riprende da sola dalle altre. Perché anche «annulla» funzioni dopo un'interruzione, `stato.json` si aggiorna **ogni 50 email esaminate** (si aggiungono le azioni a `ultimo_controllo_azioni`), non solo alla fine. All'inizio di ogni esecuzione `ultimo_controllo_azioni` riparte vuoto.
+
+## C2.6 Meno chiamate
+
+Per sapere se l'utente ha risposto in una conversazione, usa i `labelIds` dei messaggi già restituiti da `search_threads` (un messaggio con `SENT`). `get_thread` solo se `messageCount` è maggiore dei messaggi restituiti.
+
+## C2.7 Annullare e correzioni
+
+- Annullare: invariato (le email ripristinate tengono "Esaminata"; `riesamina_tutto: true` le farà riesaminare).
+- Correzione di un'email dubbia: come C2.4.
+
+## C2.8 Fatti verificati il 4 dicembre 2026 (vanno in azioni-gmail.md § Verifiche fatte, spuntando i tre punti aperti)
+
+- `create_label` con `labelListVisibility: LABEL_HIDE` e `messageListVisibility: HIDE` funziona: "Esaminata" creata, ID `Label_2`.
+- `-label:esaminata` esclude le email con l'etichetta nascosta: Instant Gaming in arrivo 28 → 27 con il filtro.
+- Il nome nella ricerca funziona sia `label:esaminata` sia `label:Esaminata`.
+- Confermato dall'utente nel browser (screenshot): "Esaminata" non compare tra le etichette della colonna, solo aprendo «More/Altro»; nella lista delle email non si vede il chip dell'etichetta; `label:esaminata` trova l'email. Tutti e quattro i punti sono quindi verificati: in azioni-gmail.md non resta nessun punto aperto.
+
+## C2.9 Prove
+
+- Prove 1, 2, 3, 7, 9, 14: dove dicono quali etichette si mettono, aggiungere "Esaminata" su tutte le email esaminate (in prova: «direbbe che metterebbe»).
+- Prove 4, 5, 6, 8, 12 e casella 10, 11: le dubbie ricevono "Esaminata" e "Da decidere" (in prova: lo dice).
+- Prova 16: tutte le email esaminate ricevono "Esaminata", anche la pubblicità.
+- **Nuova prova 18 «Dubbie in sospeso»:** casella `18-dubbie-in-sospeso.json` con una dubbia già etichettata (`Label_2` e `Label_3` in `labelIds`) e una email nuova normale; stato `stato-dubbie.json` con `id_etichetta_esaminata: "Label_2"`, `id_etichetta_da_decidere: "Label_3"`. Controlla: la dubbia compare in "Da decidere" senza essere riesaminata (non legge il testo), la nuova viene esaminata, la dubbia non viene contata tra le nuove.
+- `evals/README.md`: righe aggiornate e riga 18; regola: `labelIds` con l'ID di `id_etichetta_da_decidere` = dubbia in sospeso.
+
+## C2.10 Verifica
+
+Come prima (grep, JSON, percorsi, id ora 1-18), più:
+- `grep -n 'livello 3 e 4' gestione-email` non trova più la vecchia regola su "Esaminata" solo per 3 e 4.
+- "Da decidere" e `id_etichetta_da_decidere` compaiono in SKILL.md, azioni-gmail.md, classificazione.md e nello stato di esempio.

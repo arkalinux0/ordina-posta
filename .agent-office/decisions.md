@@ -41,6 +41,26 @@
 | D36 | Eccezione «in prova non si scrive `stato.json`» scritta una volta in § Modalità e ripetuta in breve dove si mette `riesamina_tutto` | Vale per correzioni, dubbie e annullamento | builder R2/R3 | 3 |
 | D37 | Punti da verificare alla prima esecuzione attiva in azioni-gmail.md § Verifiche fatte, con «Esito: da annotare» | R5 | builder R1/R5 | 3 |
 | D38 | Se `create_label` rifiuta i parametri di visibilità, si crea l'etichetta senza e lo si segnala nel report | Non bloccare l'esecuzione | builder R1/R5 | 3 |
+| D39 | Ciclo 2: "Esaminata" su **tutte** le email esaminate, anche livelli 1-2 e dubbie | Richiesta dell'utente: al rilancio basta leggere l'etichetta | utente | C2-0 |
+| D40 | Le dubbie ricevono anche "Da decidere", visibile in Gmail; al rilancio si elencano dall'etichetta senza riesaminarle | Senza, con "Esaminata" sparirebbero dal report | orchestratore (assunzione) | C2-1 |
+| D41 | Etichette cercate con `list_labels` prima di crearle | "Esaminata" esiste già (Label_2) e lo stato non ha il suo ID: create_label la duplicherebbe o fallirebbe | orchestratore | C2-1 |
+| D42 | `stato.json` aggiornato ogni 50 email | Con le etichette un'esecuzione interrotta riprende da sola; così funziona anche «annulla» | orchestratore | C2-1 |
+| D43 | `get_thread` solo se la conversazione ha più messaggi di quelli restituiti | Meno chiamate con tante email | orchestratore | C2-1 |
+| D44 | Verificati sul collegamento: etichetta nascosta creata, `-label:esaminata` esclude, nome valido in minuscolo e maiuscolo. Aspetto nel browser confermato dall'utente con screenshot: nascosta nella colonna (solo sotto «More») e senza chip sulle email | Test del 4 dicembre | orchestratore | C2-0 |
+| D45 | Ciclo 2 approvato («ok»); branch `agent-office/etichette`; tolta "Esaminata" dalla newsletter di prova, etichetta Label_2 lasciata | Checkpoint | utente | C2-1 |
+| D46 | Decisione su una dubbia in 4 passi: salva regola, applica livello, togli "Da decidere", `riesamina_tutto: true` | C2.4 | builder C2-1.2 | C2-2 |
+| D47 | Correzioni: "Esaminata" si mette solo se manca; da dubbia si toglie "Da decidere"; in prova elenca le etichette che metterebbe o toglierebbe | C2.1, C2.7 | builder C2-1.2 | C2-2 |
+| D48 | § Eseguire in 7 passi: passo 2 trova/crea le etichette, passo 6 salvataggio ogni 50, passo 7 fine | C2.3, C2.5 | builder C2-1.1 | C2-2 |
+| D49 | Nel report le dubbie in sospeso stanno dopo le nuove, segnate «già in sospeso»; «Ho esaminato N» non le conta | Distinguerle; prova 18 | builder C2-1.1 | C2-2 |
+| D50 | «Già esaminate e saltate» da `in:inbox label:esaminata -label:da-decidere`; mai con «riesamina tutto» | Contare solo le saltate davvero | builder C2-1.1 | C2-2 |
+| D51 | In prova si può usare `list_labels` (sola lettura) | Sapere se le etichette esistono già | builder C2-1.1 | C2-2 |
+| D52 | Prove: "Esaminata" nello stesso `label_message` delle altre etichette; dubbie con "Esaminata"+"Da decidere"; prova 7 controlla risposta da `labelIds` senza `get_thread` | C2.1, C2.6 | builder C2-2.1 | C2-2 |
+| D53 | Prova 18: la dubbia in sospeso ha nel testo il codice CINEMA25, che il report non deve citare | Prova che non viene riletta | builder C2-2.1 | C2-2 |
+| D54 | azioni-gmail.md: § Etichette (tabella C2.1, con riga «Dubbia»), § Trovare o creare le etichette, un solo recupero «ID non più valido» per le tre | Passi in un unico posto | builder C2-1.3 | C2-2 |
+| D55 | Tolto il ripiego D38 (etichetta senza visibilità) | Parametri verificati (C2.8) | builder C2-1.3 | C2-2 |
+| D56 | Una dubbia in sospeso che ora ha una regola 1-2 passa comunque dai controlli di sicurezza prima del cestino | Regole di sicurezza invariate | builder C2-1.3 | C2-2 |
+| D57 | Ogni 50 email si salvano azioni e ID; `ultimo_controllo` e `riesamina_tutto: false` solo alla fine di un'esecuzione completa | Una ripresa dopo interruzione continua a riesaminare tutto se serviva | builder C2-1.3 | C2-2 |
+| D58 | La rilettura con `get_message` prima del cestino resta | Regola di sicurezza; C2.6 riguarda solo il controllo delle risposte | builder C2-1.3 | C2-2 |
 | D14 | Rete git: branch `agent-office/esecuzione-singola`, commit per ondata/giro/integrazione, nessun push | Miglioria 1 | orchestratore | 2 |
 
 ## Domande aperte
